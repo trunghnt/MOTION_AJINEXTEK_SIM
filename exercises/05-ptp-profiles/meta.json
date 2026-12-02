@@ -1,0 +1,7 @@
+{
+ "id": "05-ptp-profiles",
+ "number": 5,
+ "title": "Point-to-point move: trapezoid vs asymmetric S-curve (Điều khiển dịch chuyển điểm tới điểm)",
+ "machine": "screw",
+ "level": 1
+}

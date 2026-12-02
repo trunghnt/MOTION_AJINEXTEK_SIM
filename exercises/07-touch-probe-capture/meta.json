@@ -1,0 +1,7 @@
+{
+ "id": "07-touch-probe-capture",
+ "number": 7,
+ "title": "Touch-probe signal search and hard position latch (Dò tín hiệu chạm & chốt vị trí cứng)",
+ "machine": "gantry",
+ "level": 2
+}

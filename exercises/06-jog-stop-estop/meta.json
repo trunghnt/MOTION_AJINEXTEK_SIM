@@ -1,0 +1,7 @@
+{
+ "id": "06-jog-stop-estop",
+ "number": 6,
+ "title": "Jog velocity move, decelerating stop and emergency stop (Chạy vận tốc liên tục, MoveStop & EStop)",
+ "machine": "screw",
+ "level": 2
+}

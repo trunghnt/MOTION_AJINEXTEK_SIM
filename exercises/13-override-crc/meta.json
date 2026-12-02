@@ -1,0 +1,7 @@
+{
+ "id": "13-override-crc",
+ "number": 13,
+ "title": "Real-time velocity/position override and CRC pulse (Ghi đè vận tốc/vị trí thời gian thực & xung xóa sai lệch CRC)",
+ "machine": "screw",
+ "level": 3
+}

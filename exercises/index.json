@@ -1,0 +1,128 @@
+[
+ {
+  "id": "01-init-axis-info",
+  "number": 1,
+  "title": "Init the AXL library & query the hardware configuration (Khởi tạo thư viện AXL & truy vấn cấu hình phần cứng)",
+  "machine": "gantry",
+  "level": 1
+ },
+ {
+  "id": "02-servo-parameters",
+  "number": 2,
+  "title": "Servo axis electro-mechanical parameters: Unit/Pulse & velocity limits (Thiết lập thông số cơ-điện trục Servo)",
+  "machine": "screw",
+  "level": 1
+ },
+ {
+  "id": "03-protection-signals",
+  "number": 3,
+  "title": "Mechanical protection signals, soft limits, servo-on & alarm (Tín hiệu bảo vệ cơ khí, giới hạn mềm, servo on/alarm)",
+  "machine": "screw",
+  "level": 1
+ },
+ {
+  "id": "04-axis-io",
+  "number": 4,
+  "title": "Universal axis I/O: bit and word access (Điều khiển ngõ vào/ra đa năng trên trục)",
+  "machine": "screw",
+  "level": 1
+ },
+ {
+  "id": "05-ptp-profiles",
+  "number": 5,
+  "title": "Point-to-point move: trapezoid vs asymmetric S-curve (Điều khiển dịch chuyển điểm tới điểm)",
+  "machine": "screw",
+  "level": 1
+ },
+ {
+  "id": "06-jog-stop-estop",
+  "number": 6,
+  "title": "Jog velocity move, decelerating stop and emergency stop (Chạy vận tốc liên tục, MoveStop & EStop)",
+  "machine": "screw",
+  "level": 2
+ },
+ {
+  "id": "07-touch-probe-capture",
+  "number": 7,
+  "title": "Touch-probe signal search and hard position latch (Dò tín hiệu chạm & chốt vị trí cứng)",
+  "machine": "gantry",
+  "level": 2
+ },
+ {
+  "id": "08-homing-sequence",
+  "number": 8,
+  "title": "Machine homing: the 5-step sequence of the AXM manual (Quy trình dò gốc tọa độ máy nhiều bước)",
+  "machine": "screw",
+  "level": 2
+ },
+ {
+  "id": "09-dynamics-monitor",
+  "number": 9,
+  "title": "Monitor dynamics, following error and the mechanical signal dictionary (Giám sát trạng thái động lực học, sai số bám)",
+  "machine": "screw",
+  "level": 2
+ },
+ {
+  "id": "10-multi-axis-ptp",
+  "number": 10,
+  "title": "Simultaneous multi-axis PTP move (Điều khiển đa trục đồng thời)",
+  "machine": "gantry",
+  "level": 3
+ },
+ {
+  "id": "11-interpolation",
+  "number": 11,
+  "title": "Linear, circular and helical interpolation (Nội suy đường thẳng, cung tròn và đường xoắn ốc 3D)",
+  "machine": "gantry",
+  "level": 3
+ },
+ {
+  "id": "12-conti-queue",
+  "number": 12,
+  "title": "High-speed continuous interpolation queue / look-ahead (Hàng đợi nội suy liên tục tốc độ cao)",
+  "machine": "gantry",
+  "level": 3
+ },
+ {
+  "id": "13-override-crc",
+  "number": 13,
+  "title": "Real-time velocity/position override and CRC pulse (Ghi đè vận tốc/vị trí thời gian thực & xung xóa sai lệch CRC)",
+  "machine": "screw",
+  "level": 3
+ },
+ {
+  "id": "14-gantry-link-trigger-mpg",
+  "number": 14,
+  "title": "Gantry master-slave, electronic gear, trigger output and MPG hand-wheel (Đồng bộ cổng trục, Link, trigger & MPG)",
+  "machine": "gantry",
+  "level": 3
+ },
+ {
+  "id": "15-glue-dispenser",
+  "number": 15,
+  "title": "Industrial application 1: CNC glue dispenser for a phone glass outline (Máy tra keo biên dạng kính điện thoại)",
+  "machine": "gantry",
+  "level": 4
+ },
+ {
+  "id": "16-rotary-indexer-pick-place",
+  "number": 16,
+  "title": "Industrial application 2: 6-station rotary indexer with interlocked pick-and-place (Bàn xoay chia độ 6 vị trí & tay gắp liên động)",
+  "machine": "pickup",
+  "level": 4
+ },
+ {
+  "id": "17-scara-tray-3x2",
+  "number": 17,
+  "title": "Industrial application 3: SCARA 4-DOF placing parts into a 3x2 tray [ECAT-UVERIFIED] (Robot SCARA xếp phôi vào khay 3x2)",
+  "machine": "scara",
+  "level": 4
+ },
+ {
+  "id": "18-probe-tilt-laser",
+  "number": 18,
+  "title": "Industrial application 4: 3-point touch-probe tilt compensation and position-synchronised laser marking (Dò chạm 3 điểm bù nghiêng & khắc laser)",
+  "machine": "gantry",
+  "level": 4
+ }
+]

@@ -1,0 +1,26 @@
+# Compiler: user installs it (see document/GETTING_STARTED.md, section 3)
+tools/mingw64/
+
+# Build outputs, logs, screenshots, packaged app (regenerate with tools/package_app.m)
+build/
+dist/
+
+# Vendor material: obtain from Ajinextek (binaries, PDFs, bindings, legacy files). Only headers + README are kept.
+lib/Ajinextek/AXL/binaries/
+lib/Ajinextek/AXL/bindings/
+lib/Ajinextek/AXL/compiler-support/
+lib/Ajinextek/AXL/dynamic-link/
+lib/Ajinextek/AXL/legacy/
+document/*.pdf
+
+# One-off / diagnostic scripts and superseded v1 documents
+tests/dbg*.m
+tools/patch_*.py
+tools/_board_new.txt
+tools/format_technical_doc.ps1
+document/TECHNICAL_DOCUMENT.*
+web/probe.html
+
+# Local project workspace / OS noise
+*.log
+Thumbs.db

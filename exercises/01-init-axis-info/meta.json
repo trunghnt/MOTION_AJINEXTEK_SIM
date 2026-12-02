@@ -1,0 +1,7 @@
+{
+ "id": "01-init-axis-info",
+ "number": 1,
+ "title": "Init the AXL library & query the hardware configuration (Khởi tạo thư viện AXL & truy vấn cấu hình phần cứng)",
+ "machine": "gantry",
+ "level": 1
+}

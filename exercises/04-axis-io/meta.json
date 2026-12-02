@@ -1,0 +1,7 @@
+{
+ "id": "04-axis-io",
+ "number": 4,
+ "title": "Universal axis I/O: bit and word access (Điều khiển ngõ vào/ra đa năng trên trục)",
+ "machine": "screw",
+ "level": 1
+}

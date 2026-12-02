@@ -1,0 +1,7 @@
+{
+ "id": "02-servo-parameters",
+ "number": 2,
+ "title": "Servo axis electro-mechanical parameters: Unit/Pulse & velocity limits (Thiết lập thông số cơ-điện trục Servo)",
+ "machine": "screw",
+ "level": 1
+}

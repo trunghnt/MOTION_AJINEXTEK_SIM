@@ -1,0 +1,7 @@
+{
+ "id": "18-probe-tilt-laser",
+ "number": 18,
+ "title": "Industrial application 4: 3-point touch-probe tilt compensation and position-synchronised laser marking (Dò chạm 3 điểm bù nghiêng & khắc laser)",
+ "machine": "gantry",
+ "level": 4
+}

@@ -1,0 +1,7 @@
+{
+ "id": "08-homing-sequence",
+ "number": 8,
+ "title": "Machine homing: the 5-step sequence of the AXM manual (Quy trình dò gốc tọa độ máy nhiều bước)",
+ "machine": "screw",
+ "level": 2
+}

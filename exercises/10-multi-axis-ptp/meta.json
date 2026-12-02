@@ -1,0 +1,7 @@
+{
+ "id": "10-multi-axis-ptp",
+ "number": 10,
+ "title": "Simultaneous multi-axis PTP move (Điều khiển đa trục đồng thời)",
+ "machine": "gantry",
+ "level": 3
+}

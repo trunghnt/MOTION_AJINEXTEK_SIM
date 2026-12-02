@@ -1,0 +1,7 @@
+{
+ "id": "03-protection-signals",
+ "number": 3,
+ "title": "Mechanical protection signals, soft limits, servo-on & alarm (Tín hiệu bảo vệ cơ khí, giới hạn mềm, servo on/alarm)",
+ "machine": "screw",
+ "level": 1
+}

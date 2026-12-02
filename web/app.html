@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ajinextek Motion Simulator</title>
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="vendor/codemirror/addon/dialog.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="vendor/three/three.min.js"></script>
+<script src="vendor/three/OrbitControls.js"></script>
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/mode/clike.js"></script>
+<script src="vendor/codemirror/mode/markdown.js"></script>
+<script src="vendor/codemirror/addon/closebrackets.js"></script>
+<script src="vendor/codemirror/addon/matchbrackets.js"></script>
+<script src="vendor/codemirror/addon/active-line.js"></script>
+<script src="vendor/codemirror/addon/searchcursor.js"></script>
+<script src="vendor/codemirror/addon/dialog.js"></script>
+<script src="vendor/codemirror/addon/search.js"></script>
+<script src="vendor/codemirror/addon/comment.js"></script>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="logo">&#9881;</span> Ajinextek Motion Simulator <small>PCI-N804 &middot; AXL 5.1.0.3</small></div>
+  <select id="machineSel" title="Mechanical system"></select>
+  <nav>
+    <button class="tab active" data-view="sim">Simulator</button>
+    <button class="tab" data-view="ide">Code IDE</button>
+  </nav>
+  <div class="conn" id="connBadges">
+    <span class="badge" id="bLink" title="Client program connected to the simulator">client: &mdash;</span>
+    <span class="badge" id="bLib" title="AxlOpen state">library: closed</span>
+    <span class="badge" id="bClock" title="Simulated time">t = 0.00 s</span>
+  </div>
+</header>
+<div id="toolbar">
+  <button id="bSave" title="Ctrl+S: save all modified files">Save</button>
+  <button id="bCheck" title="F7: syntax check without linking">Check</button>
+  <button id="bBuild" title="F6">Build</button>
+  <button id="bRun" class="primary" title="F5: build, then download &amp; run on the simulated controller">&#9654; Build &amp; Run</button>
+  <button id="bStop" class="danger" title="Stop the running program">&#9632; Stop</button>
+  <span id="runState" class="badge">idle</span>
+  <select id="exSel" title="Programming exercises (each one selects its machine)"><option value="">Exercises...</option></select>
+  <span id="projLabel" class="projLabel"></span>
+  <button id="bView" title="Show / hide panels, plots and cards">View &#9662;</button>
+  <button id="bDock" class="toggle" title="Show / hide the build and program output (double-click the splitter above it to toggle, drag to resize)">Output &#9662;</button>
+  <div id="viewMenu" class="hidden">
+    <h5>Panels</h5>
+    <label><input type="checkbox" data-hide="left"> Control panel (Simulator)</label>
+    <label><input type="checkbox" data-hide="right"> Status column (Simulator)</label>
+    <label><input type="checkbox" data-hide="plots"> Plots area</label>
+    <label><input type="checkbox" data-hide="tree"> File tree (Code IDE)</label>
+    <label><input type="checkbox" data-hide="side"> Cheat sheet / live system (Code IDE)</label>
+    <label><input type="checkbox" data-hide="dock"> Output dock</label>
+    <h5>Plots</h5>
+    <label><input type="checkbox" data-plot="0"> Position</label>
+    <label><input type="checkbox" data-plot="1"> Velocity</label>
+    <label><input type="checkbox" data-plot="2"> Acceleration</label>
+    <label><input type="checkbox" data-plot="3"> Motor torque</label>
+    <h5>Cards</h5>
+    <div class="vbtns"><button id="vFoldAll">Collapse all</button><button id="vUnfoldAll">Expand all</button></div>
+    <div class="vbtns"><button id="vReset">Reset layout</button></div>
+    <div class="note">Drag the splitters to resize; double-click a splitter to hide / show the panel next to it.</div>
+  </div>
+</div>
+
+<!-- ================= SIMULATOR VIEW ================= -->
+<main id="view-sim" class="view active">
+  <aside id="panel" class="col"></aside>
+  <div class="splitter v" id="sp1" title="Drag to resize, double-click to hide"></div>
+  <section id="center">
+    <div id="stage"><canvas id="gl"></canvas>
+      <div id="stageTools">
+        <button id="btnView" title="Reset camera">Reset view</button>
+        <button id="btnFollow" title="Camera follows the carriage" class="toggle">Follow</button>
+        <button id="btnObj" title="Put the object back at its start position">Reset object</button>
+      </div>
+      <div id="hud"></div>
+    </div>
+    <div class="splitter h" id="sp3" title="Drag to resize, double-click to hide the plots"></div>
+    <div id="plots"></div>
+  </section>
+  <div class="splitter v" id="sp2" title="Drag to resize, double-click to hide"></div>
+  <aside id="statuscol" class="col">
+    <div class="card" id="axesCard"><h3>All axes</h3><table id="axesTable"></table></div>
+    <div class="card"><h3>System status</h3><table id="statusTable"></table></div>
+    <div class="card grow"><h3>API monitor <small id="apiCount"></small></h3><div id="apiLog"></div></div>
+  </aside>
+</main>
+
+<!-- ================= IDE VIEW ================= -->
+<main id="view-ide" class="view">
+  <aside id="ideTree" class="col">
+    <div class="ideBar">
+      <button id="tNewFile" title="New file">+ File</button>
+      <button id="tNewDir" title="New folder">+ Folder</button>
+      <button id="tRefresh" title="Refresh">&#8635;</button>
+    </div>
+    <div id="projName" class="projName"></div>
+    <div id="tree"></div>
+    <div class="ideBar bottom">
+      <button id="tNewProj">New project</button>
+      <button id="tOpenProj">Open project</button>
+    </div>
+  </aside>
+  <div class="splitter v" id="sp4" title="Drag to resize, double-click to hide"></div>
+  <section id="editorCol">
+    <div class="ideBar">
+      <button id="bPreview" title="Render README.md">README preview</button>
+      <span class="sep"></span><span class="hint">F5 Build &amp; Run &middot; F6 Build &middot; F7 Check &middot; Ctrl+S Save</span>
+    </div>
+    <div id="openTabs"></div>
+    <div id="editorWrap"><textarea id="editor"></textarea><div id="preview" class="hidden"></div></div>
+    
+  </section>
+  <div class="splitter v" id="sp5" title="Drag to resize, double-click to hide"></div>
+  <aside id="ideSide" class="col">
+    <div class="sideTabs"><button class="stab active" data-s="cheat">Cheat sheet</button><button class="stab" data-s="live">Live system</button></div>
+    <div id="sp-cheat" class="sp active">
+      <div class="cheatTop"><input id="cheatQ" type="search" placeholder="Search function, group, keyword..." autocomplete="off"><select id="cheatG"></select></div>
+      <div id="cheatList"></div>
+      <div id="cheatDetail" class="hidden"></div>
+    </div>
+    <div id="sp-live" class="sp">
+      <div class="card grow"><h3>Live system</h3><table id="miniStatus"></table></div>
+      <div class="card grow"><h3>API monitor</h3><div id="apiLog2"></div></div>
+    </div>
+  </aside>
+</main>
+
+<div id="outDock">
+  <div class="splitter h dockHandle" id="sp6" title="Drag to resize, double-click to hide / show"></div>
+  <div id="outTabs">
+      <button class="otab active" data-o="build">Build output</button>
+      <button class="otab" data-o="problems">Problems <span id="probCount" class="count">0</span></button>
+      <button class="otab" data-o="run">Program output</button>
+      <button class="otab small" id="oClear">Clear</button>
+    </div>
+    <div id="outPane"><pre id="o-build" class="op active"></pre><div id="o-problems" class="op"></div><pre id="o-run" class="op"></pre></div>
+</div>
+<div id="modal" class="hidden"><div class="box"><h4 id="mTitle"></h4><div id="mBody"></div><input id="mInput" type="text" autocomplete="off"><div class="row"><button id="mOk" class="primary">OK</button><button id="mCancel">Cancel</button></div></div></div>
+<div id="toast" class="hidden"></div>
+
+<script src="js/bridge.js"></script>
+<script src="js/scene3d.js"></script>
+<script src="js/plots.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/machines.js"></script>
+<script src="data/cheatsheet.js"></script>
+<script src="data/mock_frames.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/ide.js"></script>
+<script src="js/cheat.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

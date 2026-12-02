@@ -1,0 +1,7 @@
+{
+ "id": "12-conti-queue",
+ "number": 12,
+ "title": "High-speed continuous interpolation queue / look-ahead (Hàng đợi nội suy liên tục tốc độ cao)",
+ "machine": "gantry",
+ "level": 3
+}
